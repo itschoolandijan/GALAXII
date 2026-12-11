@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALAXY WORLD — Galaktikalar va Yulduzlar Ensiklopediyasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cosmos: {
+              950: '#04060d',
+              900: '#080c1a',
+              800: '#0f162e',
+              700: '#182244',
+            },
+            nebula: {
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+            },
+            starlight: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04060d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #7c3aed, #0ea5e9);
+      border-radius: 9999px;
+    }
+    .cosmic-glow {
+      box-shadow: 0 0 40px -8px rgba(139, 92, 246, 0.35);
+    }
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-cosmos-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-violet-500 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-cosmos-950/85 glass-nav transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-violet-600/30 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+              <path d="M12 4C16.5 4 20 7.5 20 12C20 15.5 17.5 18.5 14 19.5" stroke-linecap="round"/>
+              <path d="M12 20C7.5 20 4 16.5 4 12C4 8.5 6.5 5.5 10 4.5" stroke-linecap="round"/>
+              <path d="M12 7.5C14.5 7.5 16.5 9.5 16.5 12" stroke-linecap="round" opacity="0.7"/>
+              <path d="M12 16.5C9.5 16.5 7.5 14.5 7.5 12" stroke-linecap="round" opacity="0.7"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-black text-base sm:text-xl tracking-wider bg-gradient-to-r from-violet-600 to-sky-500 dark:from-violet-400 dark:to-sky-300 bg-clip-text text-transparent">GALAXY WORLD</span>
+            <p class="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 hidden sm:block" data-i18n="nav_subtitle">Astrofizika & Koinot</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+          <a href="#galaxies" class="hover:text-violet-600 dark:hover:text-sky-400 transition-colors" data-i18n="nav_galaxies">Galaktikalar</a>
+          <a href="#stars" class="hover:text-violet-600 dark:hover:text-sky-400 transition-colors" data-i18n="nav_stars">Yulduzlar</a>
+          <a href="#phenomena" class="hover:text-violet-600 dark:hover:text-sky-400 transition-colors" data-i18n="nav_phenomena">Koinot hodisalari</a>
+          <a href="#quiz" class="hover:text-violet-600 dark:hover:text-sky-400 transition-colors" data-i18n="nav_quiz">Viktorina</a>
+        </nav>
+
+        <!-- Controls: 3 Languages + Day/Night Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Switcher (O'ZB | РУС | ENG) -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-cosmos-800 p-1 border border-slate-200 dark:border-slate-700/80" role="group" aria-label="Language switcher">
+            <button onclick="setLanguage('uz')" id="lang-uz" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">O'ZB</button>
+            <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">РУС</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all">ENG</button>
+          </div>
+
+          <!-- Day / Night Mode Button -->
+          <button onclick="toggleTheme()" id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-cosmos-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-amber-300 transition-all flex items-center gap-1.5" title="Kun / Tun rejimi">
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="text-xs font-semibold hidden md:inline" id="theme-label">Tun</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH ANIMATED STARFIELD & REAL DEEP-SPACE PHOTO -->
+  <section id="hero" class="relative min-h-[86vh] flex items-center overflow-hidden bg-cosmos-950">
+    <!-- Real Galaxy Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85" 
+        alt="Deep Space Nebula and Galaxies" 
+        class="w-full h-full object-cover object-center opacity-55 scale-105"
+        onerror="this.style.display='none'"
+      />
+      <!-- Animated Twinkling Starfield Canvas -->
+      <canvas id="starfield-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-r from-cosmos-950/95 via-cosmos-950/75 to-cosmos-950/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-50 dark:from-cosmos-950 via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-sky-300 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+          <span data-i18n="hero_badge">Cheksiz Koinot, Yulduzlar va Galaktikalar Dunyosi</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-6">
+          GALAXY <span class="bg-gradient-to-r from-violet-400 via-sky-400 to-indigo-300 bg-clip-text text-transparent">WORLD</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8 font-light" data-i18n="hero_desc">
+          O'zimizning Somon Yo'li galaktikamizdan tortib, olis kvazarlar, o'ta yangi yulduz portlashlari, tumanliklar va qora tuynuklargacha — Koinot sirlari haqida to'liq ilmiy ensiklopediya.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-12">
+          <a href="#galaxies" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-sky-600 hover:from-violet-500 hover:to-sky-500 text-white font-bold shadow-xl shadow-violet-600/30 transition-all flex items-center gap-2">
+            <span data-i18n="hero_btn_galaxies">Galaktikalarni ko'rish</span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#stars" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md font-semibold transition-all" data-i18n="hero_btn_stars">
+            Yulduzlar hayot sikli
+          </a>
+        </div>
+
+        <!-- Cosmic Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-cosmos-900/80 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-sky-400 font-mono">~2 Trln</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_galaxies">Kuzatiladigan galaktikalar</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cosmos-900/80 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-violet-400 font-mono">10²⁴</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_stars">Koinotdagi yulduzlar</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cosmos-900/80 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-amber-400 font-mono">13.8 mlrd</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_age">Koinot yoshi (yil)</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cosmos-900/80 border border-white/10 backdrop-blur-md">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">299,792</div>
+            <div class="text-xs text-slate-300 mt-1" data-i18n="stat_light">Yorug'lik tezligi (km/s)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALAXIES CATALOG SECTION -->
+  <section id="galaxies" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-violet-600 dark:text-sky-400 font-bold" data-i18n="sec_gal_tag">Koinot orollari</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_gal_title">Galaktikalar Katalogi</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl" data-i18n="sec_gal_desc">
+          Milliardsiz yulduzlar, gaz va qorong'u materiyadan tashkil topgan ulkan yulduz tizimlari. Har bir galaktikaning original surati va ilmiy ko'rsatkichlari bilan tanishing.
+        </p>
+      </div>
+
+      <!-- Galaxy Type Filters -->
+      <div class="flex flex-wrap gap-2" id="galaxy-filters">
+        <button onclick="filterGalaxies('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-violet-600 text-white shadow-md" data-i18n="filter_all">Barchasi</button>
+        <button onclick="filterGalaxies('spiral')" data-filter="spiral" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-cosmos-800 text-slate-700 dark:text-slate-300" data-i18n="filter_spiral">Spiral</button>
+        <button onclick="filterGalaxies('elliptical')" data-filter="elliptical" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-cosmos-800 text-slate-700 dark:text-slate-300" data-i18n="filter_elliptical">Elliptik</button>
+        <button onclick="filterGalaxies('irregular')" data-filter="irregular" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-cosmos-800 text-slate-700 dark:text-slate-300" data-i18n="filter_irregular">Noto'g'ri shaklli</button>
+        <button onclick="filterGalaxies('interacting')" data-filter="interacting" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-cosmos-800 text-slate-700 dark:text-slate-300" data-i18n="filter_interacting">To'qnashuvchi</button>
+      </div>
+    </div>
+
+    <!-- Galaxies Grid -->
+    <div id="galaxies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- STARS CLASSIFICATION & STELLAR LIFECYCLE SECTION -->
+  <section id="stars" class="py-20 bg-slate-100/80 dark:bg-cosmos-900/70 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold" data-i18n="sec_star_tag">Astrofizika asoslari</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_star_title">Yulduzlar Tasnifi va Hayot Sikli</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="sec_star_desc">
+          Yulduzlarning harorati va rangiga ko'ra spektral sinflarini (O, B, A, F, G, K, M) hamda ularning tug'ilishidan to so'nggi bosqichigacha bo'lgan evolyutsiyasini o'rganing.
+        </p>
+      </div>
+
+      <!-- Part A: Spectral Classes Interactive Bar (O B A F G K M) -->
+      <div class="mb-16">
+        <h3 class="text-lg sm:text-xl font-bold mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span data-i18n="spectral_heading">Spektral Sinflar (Harorat va Rang bo'yicha)</span>
+        </h3>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-6" id="spectral-buttons">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="spectral-detail-card" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-cosmos-950 border border-slate-200 dark:border-slate-800 shadow-xl transition-all">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Part B: Interactive Stellar Evolution Timeline -->
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold mb-6 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+          <span data-i18n="lifecycle_heading">Yulduzning Hayot Sikli (Bosqichma-bosqich)</span>
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 flex flex-col gap-2.5" id="lifecycle-steps">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="lg:col-span-7 bg-white dark:bg-cosmos-950 rounded-3xl p-6 sm:p-8 border border-violet-500/30 shadow-xl cosmic-glow flex flex-col justify-between" id="lifecycle-panel">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COSMIC PHENOMENA SECTION -->
+  <section id="phenomena" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-bold" data-i18n="sec_phen_tag">Koinot mo'jizalari</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="sec_phen_title">Sirli Koinot Hodisalari</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="sec_phen_desc">
+        Qora tuynuklar, o'ta yangi yulduz portlashlari, tumanliklar, pulsarlar va gravitatsion to'lqinlar haqida batafsil ilmiy ma'lumotlar.
+      </p>
+    </div>
+
+    <div id="phenomena-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SPACE QUIZ SECTION -->
+  <section id="quiz" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-violet-600 dark:text-violet-400 font-bold" data-i18n="quiz_tag">Koinot sinovi</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1" data-i18n="quiz_title">Astronomiya Viktorinasi</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="quiz_desc">Galaktikalar va yulduzlar haqidagi bilimingizni 6 ta qiziqarli savol orqali sinab ko'ring!</p>
+    </div>
+
+    <div class="bg-white dark:bg-cosmos-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-2xl" id="quiz-container">
+      <!-- Quiz rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-cosmos-950 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-sky-500 flex items-center justify-center text-white font-display font-black">G</div>
+        <div>
+          <span class="font-display font-black text-base tracking-wider">GALAXY WORLD</span>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="footer_desc">Galaktikalar, yulduzlar va koinot sirlari bo'yicha ilmiy portal.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-600 dark:text-slate-400">
+        <a href="#galaxies" class="hover:text-violet-500" data-i18n="nav_galaxies">Galaktikalar</a>
+        <a href="#stars" class="hover:text-violet-500" data-i18n="nav_stars">Yulduzlar</a>
+        <a href="#phenomena" class="hover:text-violet-500" data-i18n="nav_phenomena">Koinot hodisalari</a>
+        <a href="#quiz" class="hover:text-violet-500" data-i18n="nav_quiz">Viktorina</a>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono">
+        © 2026 GALAXY WORLD • O'ZB / РУС / ENG
+      </div>
+    </div>
+  </footer>
+
+  <!-- GALAXY DETAIL MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cosmos-950/85 backdrop-blur-md" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white dark:bg-cosmos-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-64 sm:h-72 shrink-0 bg-cosmos-950">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-cosmos-950 via-cosmos-950/35 to-transparent"></div>
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="absolute bottom-4 left-6 right-6">
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-violet-600 text-white mb-2"></span>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-black text-white"></h3>
+          <p id="modal-subtitle" class="text-sm text-sky-300 font-mono"></p>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div id="modal-metrics" class="grid grid-cols-3 gap-3"></div>
+        <p id="modal-desc" class="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+        <div class="p-4 rounded-2xl bg-violet-50 dark:bg-cosmos-950 border border-violet-200 dark:border-violet-800/40">
+          <h4 class="font-bold text-sm text-violet-600 dark:text-sky-400 mb-1" id="modal-fact-label">Ilmiy fakt:</h4>
+          <p id="modal-fact" class="text-sm text-slate-600 dark:text-slate-300"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. MULTI-LANGUAGE DICTIONARY (O'ZB, РУС, ENG)
+    // ==========================================
+    const i18n = {
+      uz: {
+        nav_subtitle: "Astrofizika & Koinot",
+        nav_galaxies: "Galaktikalar",
+        nav_stars: "Yulduzlar",
+        nav_phenomena: "Koinot hodisalari",
+        nav_quiz: "Viktorina",
+        theme_day: "Kun",
+        theme_night: "Tun",
+        hero_badge: "Cheksiz Koinot, Yulduzlar va Galaktikalar Dunyosi",
+        hero_desc: "O'zimizning Somon Yo'li galaktikamizdan tortib, olis kvazarlar, o'ta yangi yulduz portlashlari, tumanliklar va qora tuynuklargacha — Koinot sirlari haqida to'liq ilmiy ensiklopediya.",
+        hero_btn_galaxies: "Galaktikalarni ko'rish",
+        hero_btn_stars: "Yulduzlar hayot sikli",
+        stat_galaxies: "Kuzatiladigan galaktikalar",
+        stat_stars: "Koinotdagi yulduzlar",
+        stat_age: "Koinot yoshi (yil)",
+        stat_light: "Yorug'lik tezligi (km/s)",
+        sec_gal_tag: "Koinot orollari",
+        sec_gal_title: "Galaktikalar Katalogi",
+        sec_gal_desc: "Milliardsiz yulduzlar, gaz va qorong'u materiyadan tashkil topgan ulkan yulduz tizimlari. Har bir galaktikaning original surati va ilmiy ko'rsatkichlari bilan tanishing.",
+        filter_all: "Barchasi",
+        filter_spiral: "Spiral",
+        filter_elliptical: "Elliptik",
+        filter_irregular: "Noto'g'ri shaklli",
+        filter_interacting: "To'qnashuvchi",
+        btn_details: "Batafsil ma'lumot",
+        label_distance: "Masofa",
+        label_diameter: "Diametri",
+        label_stars_count: "Yulduzlar soni",
+        sec_star_tag: "Astrofizika asoslari",
+        sec_star_title: "Yulduzlar Tasnifi va Hayot Sikli",
+        sec_star_desc: "Yulduzlarning harorati va rangiga ko'ra spektral sinflarini (O, B, A, F, G, K, M) hamda ularning tug'ilishidan to so'nggi bosqichigacha bo'lgan evolyutsiyasini o'rganing.",
+        spectral_heading: "Spektral Sinflar (Harorat va Rang bo'yicha)",
+        lifecycle_heading: "Yulduzning Hayot Sikli (Bosqichma-bosqich)",
+        label_temp: "Sirt harorati",
+        label_color: "Rangi",
+        label_examples: "Mashhur vakillari",
+        sec_phen_tag: "Koinot mo'jizalari",
+        sec_phen_title: "Sirli Koinot Hodisalari",
+        sec_phen_desc: "Qora tuynuklar, o'ta yangi yulduz portlashlari, tumanliklar, pulsarlar va gravitatsion to'lqinlar haqida batafsil ilmiy ma'lumotlar.",
+        quiz_tag: "Koinot sinovi",
+        quiz_title: "Astronomiya Viktorinasi",
+        quiz_desc: "Galaktikalar va yulduzlar haqidagi bilimingizni 6 ta qiziqarli savol orqali sinab ko'ring!",
+        quiz_q_prefix: "Savol",
+        quiz_score: "Natijangiz:",
+        quiz_restart: "Qaytadan boshlash",
+        footer_desc: "Galaktikalar, yulduzlar va koinot sirlari bo'yicha ilmiy portal.",
+        modal_fact_label: "Ilmiy fakt:"
+      },
+      ru: {
+        nav_subtitle: "Астрофизика и Космос",
+        nav_galaxies: "Галактики",
+        nav_stars: "Звёзды",
+        nav_phenomena: "Явления космоса",
+        nav_quiz: "Викторина",
+        theme_day: "День",
+        theme_night: "Ночь",
+        hero_badge: "Бескрайняя Вселенная, Звёзды и Галактики",
+        hero_desc: "От нашего родного Млечного Пути до далёких квазаров, взрывов сверхновых, туманностей и чёрных дыр — полная научная энциклопедия тайн Вселенной.",
+        hero_btn_galaxies: "Изучить галактики",
+        hero_btn_stars: "Жизненный цикл звёзд",
+        stat_galaxies: "Наблюдаемых галактик",
+        stat_stars: "Звёзд во Вселенной",
+        stat_age: "Возраст Вселенной (лет)",
+        stat_light: "Скорость света (км/с)",
+        sec_gal_tag: "Острова Вселенной",
+        sec_gal_title: "Каталог Галактик",
+        sec_gal_desc: "Гигантские звёздные системы из миллиардов светил, газа и тёмной материи. Изучите оригинальные снимки и научные характеристики знаменитых галактик.",
+        filter_all: "Все",
+        filter_spiral: "Спиральные",
+        filter_elliptical: "Эллиптические",
+        filter_irregular: "Неправильные",
+        filter_interacting: "Взаимодействующие",
+        btn_details: "Подробнее",
+        label_distance: "Расстояние",
+        label_diameter: "Диаметр",
+        label_stars_count: "Число звёзд",
+        sec_star_tag: "Основы астрофизики",
+        sec_star_title: "Классификация и Эволюция Звёзд",
+        sec_star_desc: "Изучите спектральные классы звёзд (O, B, A, F, G, K, M) по температуре и цвету, а также этапы их жизни от туманности до чёрной дыры.",
+        spectral_heading: "Спектральные Классы (Температура и Цвет)",
+        lifecycle_heading: "Жизненный Цикл Звезды (По этапам)",
+        label_temp: "Температура поверхности",
+        label_color: "Цвет",
+        label_examples: "Известные примеры",
+        sec_phen_tag: "Чудеса Вселенной",
+        sec_phen_title: "Загадочные Космические Явления",
+        sec_phen_desc: "Подробные научные сведения о чёрных дырах, взрывах сверхновых, туманностях, пульсарах и гравитационных волнах.",
+        quiz_tag: "Космический тест",
+        quiz_title: "Астрономическая Викторина",
+        quiz_desc: "Проверьте свои знания о галактиках и звёздах, ответив на 6 увлекательных вопросов!",
+        quiz_q_prefix: "Вопрос",
+        quiz_score: "Ваш результат:",
+        quiz_restart: "Пройти заново",
+        footer_desc: "Научно-образовательный портал о галактиках, звёздах и Вселенной.",
+        modal_fact_label: "Научный факт:"
+      },
+      en: {
+        nav_subtitle: "Astrophysics & Cosmos",
+        nav_galaxies: "Galaxies",
+        nav_stars: "Stars",
+        nav_phenomena: "Phenomena",
+        nav_quiz: "Quiz",
+        theme_day: "Day",
+        theme_night: "Night",
+        hero_badge: "Boundless Universe, Stars & Galaxies",
+        hero_desc: "From our home Milky Way to distant quasars, supernova explosions, glowing nebulae, and black holes — explore a complete scientific encyclopedia of the cosmos.",
+        hero_btn_galaxies: "Explore Galaxies",
+        hero_btn_stars: "Stellar Lifecycle",
+        stat_galaxies: "Observable Galaxies",
+        stat_stars: "Stars in the Universe",
+        stat_age: "Age of Universe (yrs)",
+        stat_light: "Speed of Light (km/s)",
+        sec_gal_tag: "Island Universes",
+        sec_gal_title: "Galaxies Catalog",
+        sec_gal_desc: "Colossal gravitationally bound systems of billions of stars, gas, dust, and dark matter. Inspect authentic space imagery and astrophysical metrics.",
+        filter_all: "All",
+        filter_spiral: "Spiral",
+        filter_elliptical: "Elliptical",
+        filter_irregular: "Irregular",
+        filter_interacting: "Interacting",
+        btn_details: "View Details",
+        label_distance: "Distance",
+        label_diameter: "Diameter",
+        label_stars_count: "Star Count",
+        sec_star_tag: "Astrophysics Essentials",
+        sec_star_title: "Stellar Classification & Lifecycle",
+        sec_star_desc: "Discover how stars are classified by temperature and color (O, B, A, F, G, K, M) and trace their dramatic evolution from stellar nurseries to remnants.",
+        spectral_heading: "Spectral Classes (Temperature & Color)",
+        lifecycle_heading: "Stellar Evolution Timeline (Stage by Stage)",
+        label_temp: "Surface Temp",
+        label_color: "Color",
+        label_examples: "Notable Examples",
+        sec_phen_tag: "Wonders of Space",
+        sec_phen_title: "Cosmic Phenomena Encyclopedia",
+        sec_phen_desc: "Deep scientific insights into black holes, supernovae, nebulae, pulsars, gravitational waves, and dark matter.",
+        quiz_tag: "Cosmic Challenge",
+        quiz_title: "Astronomy Quiz",
+        quiz_desc: "Test your knowledge of galaxies and stars with 6 interactive questions!",
+        quiz_q_prefix: "Question",
+        quiz_score: "Your Score:",
+        quiz_restart: "Restart Quiz",
+        footer_desc: "Educational science portal dedicated to galaxies, stars, and cosmic wonders.",
+        modal_fact_label: "Scientific Fact:"
+      }
+    };
+
+    // ==========================================
+    // 2. GALAXIES DATASET (VERIFIED SPACE PHOTOS)
+    // ==========================================
+    const galaxiesData = [
+      {
+        id: "milky-way",
+        category: "spiral",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz3ccblpU-U80ICS-4SN76hFT9ki3UeennLvpai1kWEg&s=10",
+        catalog: "Home Galaxy",
+        distance: { uz: "0 y.y. (Bizning uyimiz)", ru: "0 св. лет (Наш дом)", en: "0 ly (Our Home)" },
+        diameter: { uz: "105,700 y.y.", ru: "105 700 св. лет", en: "105,700 ly" },
+        starsCount: "100 – 400 mlrd",
+        name: { uz: "Somon Yo'li", ru: "Млечный Путь", en: "Milky Way" },
+        typeLabel: { uz: "To'siqli spiral", ru: "Спиральная с перемычкой", en: "Barred Spiral" },
+        desc: {
+          uz: "Quyosh sistemasi va Yer sayyorasi joylashgan ulkan to'siqli spiral galaktika. Uning markazida Quyoshdan 4 million marta og'irroq bo'lgan 'Sagittarius A*' o'ta massali qora tuynugi joylashgan.",
+          ru: "Гигантская спиральная галактика с перемычкой, в которой находится Солнечная система и Земля. В её центре скрыта сверхмассивная чёрная дыра Стрелец A* массой в 4 миллиона Солнц.",
+          en: "The barred spiral galaxy containing our Solar System and Earth. At its galactic center lies Sagittarius A*, a supermassive black hole with a mass of 4 million Suns."
+        },
+        fact: {
+          uz: "Quyosh sistemasi Somon Yo'li markazi atrofida bir marta to'liq aylanib chiqishi uchun 230 million yil (1 galaktik yil) ketadi.",
+          ru: "Солнечной системе требуется около 230 миллионов лет, чтобы совершить один полный оборот вокруг центра Млечного Пути.",
+          en: "It takes our Solar System roughly 230 million years (one galactic year) to complete a single orbit around the Milky Way's center."
+        }
+      },
+      {
+        id: "andromeda",
+        category: "spiral",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcaEF2tLyLCapej8ShoMbS6fbOIPGVDloMdMKUu0ykXg&s=10",
+        catalog: "Messier 31 (M31)",
+        distance: { uz: "2.53 mln y.y.", ru: "2,53 млн св. лет", en: "2.53 million ly" },
+        diameter: { uz: "220,000 y.y.", ru: "220 000 св. лет", en: "220,000 ly" },
+        starsCount: "~1 trillion",
+        name: { uz: "Andromeda galaktikasi", ru: "Галактика Андромеды", en: "Andromeda Galaxy" },
+        typeLabel: { uz: "Spiral galaktika", ru: "Спиральная галактика", en: "Spiral Galaxy" },
+        desc: {
+          uz: "Somon Yo'liga eng yaqin bo'lgan yirik spiral galaktika va Mahalliy guruhning eng katta a'zosi. Qorong'u osmonda oddiy ko'z bilan ko'rish mumkin bo'lgan eng olis obyekt.",
+          ru: "Ближайшая к Млечному Пути крупная спиральная галактика и крупнейший член Местной группы. Самый далёкий объект, видимый невооружённым глазом.",
+          en: "The nearest major spiral galaxy to the Milky Way and the largest member of the Local Group. It is the most distant object visible to the naked eye."
+        },
+        fact: {
+          uz: "Andromeda va Somon Yo'li soniyasiga 110 km tezlikda bir-biriga yaqinlashmoqda va taxminan 4.5 milliard yildan so'ng birlashadi.",
+          ru: "Андромеда и Млечный Путь сближаются со скоростью 110 км/с и сольются примерно через 4,5 миллиарда лет.",
+          en: "Andromeda and the Milky Way are approaching each other at 110 km/s and will merge in about 4.5 billion years."
+        }
+      },
+      {
+        id: "triangulum",
+        category: "spiral",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTicZtGhk5VM_mzJbt2hvgeuA3SlvJ33_DrSYNxjZQsLw&s=10",
+        catalog: "Messier 33 (M33)",
+        distance: { uz: "2.73 mln y.y.", ru: "2,73 млн св. лет", en: "2.73 million ly" },
+        diameter: { uz: "60,000 y.y.", ru: "60 000 св. лет", en: "60,000 ly" },
+        starsCount: "~40 mlrd",
+        name: { uz: "Uchburchak galaktikasi", ru: "Галактика Треугольника", en: "Triangulum Galaxy" },
+        typeLabel: { uz: "Spiral galaktika", ru: "Спиральная галактика", en: "Spiral Galaxy" },
+        desc: {
+          uz: "Mahalliy galaktikalar guruhining Andromeda va Somon Yo'lidan keyingi uchinchi eng yirik a'zosi. Unda yangi yulduzlar tug'ilish sur'ati juda yuqori.",
+          ru: "Третий по величине член Местной группы после Андромеды и Млечного Пути. Отличается чрезвычайно высокой скоростью звездообразования.",
+          en: "The third-largest member of the Local Group after Andromeda and the Milky Way, renowned for its rapid rate of new star formation."
+        },
+        fact: {
+          uz: "M33 tarkibidagi NGC 604 tumanligi Orion tumanligidan 40 barobar katta bo'lgan ulkan yulduz tug'ilish o'chog'idir.",
+          ru: "Туманность NGC 604 в галактике M33 в 40 раз больше знаменитой Туманности Ориона.",
+          en: "Its star-forming region NGC 604 is 40 times larger than the visible portion of the Orion Nebula."
+        }
+      },
+      {
+        id: "sombrero",
+        category: "spiral",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_wGG9ZrxuXcAckrGipce6dgPuT_E7DJZ4X6dSPnqyCg&s=10",
+        catalog: "Messier 104 (M104)",
+        distance: { uz: "29.3 mln y.y.", ru: "29,3 млн св. лет", en: "29.3 million ly" },
+        diameter: { uz: "50,000 y.y.", ru: "50 000 св. лет", en: "50,000 ly" },
+        starsCount: "~100 mlrd",
+        name: { uz: "Sombrero galaktikasi", ru: "Галактика Сомбреро", en: "Sombrero Galaxy" },
+        typeLabel: { uz: "Spiral / Linzasimon", ru: "Спиральная / Линзовидная", en: "Spiral / Lenticular" },
+        desc: {
+          uz: "Yorqin markaziy yadrosi va simmetrik qorong'u chang halqasi tufayli Meksika shlyapasi — sombreroga o'xshab ko'rinadigan mashhur galaktika.",
+          ru: "Знаменитая галактика, напоминающая мексиканскую шляпу сомбреро благодаря яркому центральному ядру и тёмному пылевому кольцу.",
+          en: "Famous for its brilliant white core and thick, symmetric dust lane that give it the striking appearance of a Mexican sombrero hat."
+        },
+        fact: {
+          uz: "Sombrero galaktikasi atrofida 2,000 ga yaqin sharsimon yulduz to'dalari aylanadi — bu Somon Yo'lidagidan 10 barobar ko'p.",
+          ru: "Вокруг галактики Сомбреро вращается около 2 000 шаровых скоплений — в 10 раз больше, чем у Млечного Пути.",
+          en: "Sombrero hosts nearly 2,000 globular star clusters—roughly 10 times as many as our Milky Way."
+        }
+      },
+      {
+        id: "whirlpool",
+        category: "interacting",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw4K1e5_6V2a9pPtlAawZhKVFt3TyJGxBZS5ZXefY1UQ&s=10",
+        catalog: "Messier 51 (M51)",
+        distance: { uz: "31 mln y.y.", ru: "31 млн св. лет", en: "31 million ly" },
+        diameter: { uz: "76,000 y.y.", ru: "76 000 св. лет", en: "76,000 ly" },
+        starsCount: "~100 mlrd",
+        name: { uz: "Bo'ron (Girdob) galaktikasi", ru: "Галактика Водоворот", en: "Whirlpool Galaxy" },
+        typeLabel: { uz: "To'qnashuvchi spiral", ru: "Взаимодействующая спиральная", en: "Interacting Spiral" },
+        desc: {
+          uz: "O'zining kichik yo'ldosh galaktikasi (NGC 5195) bilan tortishish kuchlari orqali o'zaro ta'sirlashayotgan klassik spiral galaktika.",
+          ru: "Классическая спиральная галактика, гравитационно взаимодействующая со своей меньшей галактикой-спутником NGC 5195.",
+          en: "A classic grand-design spiral galaxy actively interacting with its smaller companion galaxy, NGC 5195, sculpting dramatic spiral arms."
+        },
+        fact: {
+          uz: "1845-yilda Lord Ross tomonidan spiral tuzilishi kashf etilgan tarixdagi eng birinchi galaktikadir.",
+          ru: "Первая галактика в истории, у которой в 1845 году была обнаружена спиральная структура.",
+          en: "In 1845, the Whirlpool Galaxy became the very first galaxy recognized to have a spiral structure."
+        }
+      },
+      {
+        id: "m87",
+        category: "elliptical",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGUDmWP4njEiAMavPj9gqwgRYp9CuHV3o7hUWlbPOneQ&s=10",
+        catalog: "Messier 87 (Virgo A)",
+        distance: { uz: "53.5 mln y.y.", ru: "53,5 млн св. лет", en: "53.5 million ly" },
+        diameter: { uz: "132,000 y.y.", ru: "132 000 св. лет", en: "132,000 ly" },
+        starsCount: "~1 trillion+",
+        name: { uz: "Messier 87 (M87)", ru: "Мессье 87 (M87)", en: "Messier 87 (M87)" },
+        typeLabel: { uz: "Ulkan elliptik", ru: "Гигантская эллиптическая", en: "Supergiant Elliptical" },
+        desc: {
+          uz: "Sunbula (Virgo) galaktikalar to'dasidagi o'ta ulkan elliptik galaktika. 2019-yilda insoniyat tarixida ilk bor suratga olingan qora tuynuk (M87*) aynan shu galaktika markazida joylashgan.",
+          ru: "Сверхгигантская эллиптическая галактика в скоплении Девы. В её центре находится чёрная дыра M87*, первое в истории изображение которой получено в 2019 году.",
+          en: "A supergiant elliptical galaxy in the Virgo Cluster. Its core harbors M87*, the first black hole ever directly imaged by humanity in 2019."
+        },
+        fact: {
+          uz: "M87 markazidagi qora tuynukning massasi Quyoshdan 6.5 milliard marta katta va u 5,000 yorug'lik yili uzunlikdagi plazma oqimi chiqaradi.",
+          ru: "Чёрная дыра в центре M87 в 6,5 миллиардов раз массивнее Солнца и выбрасывает релятивистскую струю плазмы длиной 5 000 световых лет.",
+          en: "M87's central black hole has a mass of 6.5 billion Suns and blasts a relativistic plasma jet 5,000 light-years into space."
+        }
+      },
+      {
+        id: "lmc",
+        category: "irregular",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvLEq3RElaRb5LXHd5ILabH57DH70DRJzM_3_A4EhHBg&s=10",
+        catalog: "ESO 56-G 115",
+        distance: { uz: "163,000 y.y.", ru: "163 000 св. лет", en: "163,000 ly" },
+        diameter: { uz: "14,000 y.y.", ru: "14 000 св. лет", en: "14,000 ly" },
+        starsCount: "~30 mlrd",
+        name: { uz: "Katta Magellan Buluti", ru: "Большое Магелланово Облако", en: "Large Magellanic Cloud" },
+        typeLabel: { uz: "Noto'g'ri shaklli mitti", ru: "Карликовая неправильная", en: "Irregular Dwarf" },
+        desc: {
+          uz: "Somon Yo'lining eng yirik yo'ldosh galaktikalaridan biri. Janubiy yarimshar osmonida xira yorug' bulut ko'rinishida yaqqol ko'zga tashlanadi.",
+          ru: "Крупнейшая галактика-спутник Млечного Пути, хорошо заметная невооружённым глазом в небе Южного полушария.",
+          en: "One of the Milky Way's largest satellite galaxies, appearing as a faint glowing cloud in the night sky of the Southern Hemisphere."
+        },
+        fact: {
+          uz: "Unda Mahalliy guruhdagi eng faol yulduz tug'ilish hududi — 'Tarantul tumanligi' joylashgan.",
+          ru: "Внутри неё находится Туманность Тарантул — самая активная область звездообразования в Местной группе.",
+          en: "It houses the Tarantula Nebula, the most active star-forming region in the entire Local Group of galaxies."
+        }
+      },
+      {
+        id: "pinwheel",
+        category: "spiral",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZiL_GOMu0DEDsae6MtJ50nIhRHUEss9i99ZV_1bIlMQ&s=10",
+        catalog: "Messier 101 (M101)",
+        distance: { uz: "21 mln y.y.", ru: "21 млн св. лет", en: "21 million ly" },
+        diameter: { uz: "170,000 y.y.", ru: "170 000 св. лет", en: "170,000 ly" },
+        starsCount: "~1 trillion",
+        name: { uz: "Girondola (Charxpalak)", ru: "Галактика Вертушка", en: "Pinwheel Galaxy" },
+        typeLabel: { uz: "Ulkan spiral", ru: "Гигантская спиральная", en: "Grand-Design Spiral" },
+        desc: {
+          uz: "Katta Ayiq yulduz turkumida joylashgan ulkan spiral galaktika. U Yerga nisbatan yuzma-yuz joylashgani uchun spiral yenglari o'ta tiniq ko'rinadi.",
+          ru: "Гигантская спиральная галактика в созвездии Большой Медведицы, повёрнутая к Земле плашмя, благодаря чему отлично видны её рукава.",
+          en: "A massive face-on spiral galaxy in the constellation Ursa Major, nearly twice the diameter of the Milky Way."
+        },
+        fact: {
+          uz: "M101 tarkibida 3,000 dan ortiq yorqin ionlashgan vodorod bulutlari (H II hududlari) mavjud.",
+          ru: "В галактике M101 обнаружено более 3 000 ярких областей ионизированного водорода, где рождаются звёзды.",
+          en: "The Pinwheel Galaxy contains over 3,000 glowing regions of ionized hydrogen gas where new stars are born."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 3. STELLAR SPECTRAL CLASSES (O B A F G K M)
+    // ==========================================
+    const spectralClasses = [
+      {
+        code: "O",
+        colorHex: "#60a5fa",
+        badgeBg: "bg-blue-500",
+        temp: "30,000 – 50,000 K",
+        colorName: { uz: "Ko'k-binafsha", ru: "Голубой", en: "Blue" },
+        examples: "Mintaka, Alnitak, Zeta Puppis",
+        desc: {
+          uz: "Eng issiq, eng massali va eng yorqin yulduzlar. Ular yoqilg'ini juda tez sarflagani uchun umri qisqa (bir necha million yil) bo'ladi va o'ta yangi yulduz bo'lib portlaydi.",
+          ru: "Самые горячие, массивные и яркие звёзды. Они стремительно сжигают топливо, живут всего несколько миллионов лет и взрываются как сверхновые.",
+          en: "The hottest, most massive, and most luminous stars. They burn through nuclear fuel rapidly, living only a few million years before exploding as supernovae."
+        }
+      },
+      {
+        code: "B",
+        colorHex: "#93c5fd",
+        badgeBg: "bg-sky-400",
+        temp: "10,000 – 30,000 K",
+        colorName: { uz: "Moviy-oq", ru: "Бело-голубой", en: "Blue-White" },
+        examples: "Rigel, Spika, Regulus",
+        desc: {
+          uz: "Juda yorqin va yosh yulduzlar bo'lib, ko'pincha ochiq yulduz to'dalari va tumanliklar yaqinida uchraydi.",
+          ru: "Очень яркие и молодые звёзды, часто встречающиеся в рассеянных скоплениях и вблизи туманностей.",
+          en: "Extremely luminous young stars commonly found in stellar associations and open clusters."
+        }
+      },
+      {
+        code: "A",
+        colorHex: "#f8fafc",
+        badgeBg: "bg-slate-200 text-slate-900",
+        temp: "7,500 – 10,000 K",
+        colorName: { uz: "Oq", ru: "Белый", en: "White" },
+        examples: "Sirius, Vega, Altair",
+        desc: {
+          uz: "Tungi osmondagi eng yorqin yulduzlarning aksariyati A sinfiga kiradi. Ularning spektrida vodorod chiziqlari o'ta kuchli namoyon bo'ladi.",
+          ru: "Многие из самых ярких звёзд ночного неба относятся к классу A. В их спектрах доминируют линии водорода.",
+          en: "Many of the brightest stars visible to the naked eye belong to Class A, featuring strong hydrogen absorption lines."
+        }
+      },
+      {
+        code: "F",
+        colorHex: "#fef9c3",
+        badgeBg: "bg-yellow-200 text-slate-900",
+        temp: "6,000 – 7,500 K",
+        colorName: { uz: "Sarg'ish-oq", ru: "Жёлто-белый", en: "Yellow-White" },
+        examples: "Protsion, Kanopus, Qutb yulduzi (Polaris)",
+        desc: {
+          uz: "Quyoshdan biroz issiqroq va massaliroq yulduzlar. Ularning yorqinligi Quyoshnikidan 1.5–5 marta yuqori.",
+          ru: "Звёзды немного горячее и массивнее Солнца, превосходящие его по светимости в 1,5–5 раз.",
+          en: "Slightly hotter and more massive than the Sun, shining 1.5 to 5 times brighter."
+        }
+      },
+      {
+        code: "G",
+        colorHex: "#facc15",
+        badgeBg: "bg-amber-400 text-slate-950",
+        temp: "5,200 – 6,000 K",
+        colorName: { uz: "Sariq (Quyosh turi)", ru: "Жёлтый (тип Солнца)", en: "Yellow (Solar-type)" },
+        examples: "Quyosh (Sun), Alfa Sentavra A, Kapella",
+        desc: {
+          uz: "Bizning Quyoshimiz G2V sinfiga mansub. Bu turdagi yulduzlar ~10 milliard yil barqaror yonib, sayyoralarda hayot rivojlanishi uchun ideal sharoit yaratadi.",
+          ru: "Наше Солнце относится к классу G2V. Такие звёзды стабильно светят около 10 миллиардов лет, создавая идеальные условия для жизни на планетах.",
+          en: "Our Sun is a G2V star. G-type stars burn steadily for ~10 billion years, providing stable habitable zones for planets."
+        }
+      },
+      {
+        code: "K",
+        colorHex: "#fb923c",
+        badgeBg: "bg-orange-500",
+        temp: "3,700 – 5,200 K",
+        colorName: { uz: "To'q sariq", ru: "Оранжевый", en: "Orange" },
+        examples: "Arktur, Aldebaran, Epsilon Eridani",
+        desc: {
+          uz: "Quyoshdan salqinroq, ammo umri 15–30 milliard yilgacha yetadigan uzoq yashovchi barqaror yulduzlar.",
+          ru: "Более прохладные, чем Солнце, но очень долгоживущие звёзды со сроком жизни от 15 до 30 миллиардов лет.",
+          en: "Cooler than the Sun with remarkably long lifespans of 15 to 30 billion years—prime targets in the search for exoplanet life."
+        }
+      },
+      {
+        code: "M",
+        colorHex: "#ef4444",
+        badgeBg: "bg-red-600",
+        temp: "2,400 – 3,700 K",
+        colorName: { uz: "Qizil (Qizil mitti / gigant)", ru: "Красный (карлик / гигант)", en: "Red (Dwarf / Giant)" },
+        examples: "Proksima Sentavra, Betelgeyze, Antares",
+        desc: {
+          uz: "Koinotdagi barcha yulduzlarning 75% dan ortig'i M sinfidagi qizil mittilardir. Shuningdek, ulkan qizil supergigant Betelgeyze ham shu harorat sinfiga kiradi.",
+          ru: "Более 75% всех звёзд Вселенной — красные карлики класса M. К этому же температурному классу относятся сверхгиганты вроде Бетельгейзе.",
+          en: "Over 75% of all stars in the universe are M-class red dwarfs. Massive red supergiants like Betelgeuse also share this cool surface temperature."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 4. STELLAR LIFECYCLE STAGES
+    // ==========================================
+    const lifecycleStages = [
+      {
+        step: "01",
+        icon: "🌌",
+        title: { uz: "Yulduz tumanligi (Nebula)", ru: "Звёздная туманность", en: "Stellar Nebula" },
+        duration: { uz: "Millionlab yillar", ru: "Миллионы лет", en: "Millions of years" },
+        desc: {
+          uz: "Vodorod, geliy va kosmik changdan iborat ulkan bulutlar. Gravitatsiya kuchi ta'sirida gaz buluti siqila boshlaydi va markazda harorat ko'tariladi.",
+          ru: "Гигантские облака водорода, гелия и космической пыли. Под действием гравитации облако начинает сжиматься, нагревая своё ядро.",
+          en: "Vast clouds of hydrogen, helium, and cosmic dust. Gravity pulls gas clumps together, compressing and heating the core."
+        }
+      },
+      {
+        step: "02",
+        icon: "🔥",
+        title: { uz: "Proto-yulduz", ru: "Протозвезда", en: "Protostar" },
+        duration: { uz: "100,000 – 1 mln yil", ru: "100 000 – 1 млн лет", en: "100,000 – 1M years" },
+        desc: {
+          uz: "Siqilayotgan gaz shari markazida harorat 10 million Kelvinga yetganda termoyadroviy sintez (vodorodning geliyga aylanishi) boshlanadi va haqiqiy yulduz tug'iladi.",
+          ru: "Когда температура в центре сжимающегося шара достигает 10 миллионов Кельвинов, запускается термоядерный синтез — рождается звезда.",
+          en: "Once core temperatures reach 10 million Kelvin, hydrogen fuses into helium—igniting nuclear fusion and birthing a true star."
+        }
+      },
+      {
+        step: "03",
+        icon: "☀️",
+        title: { uz: "Asosiy ketma-ketlik yulduzi", ru: "Звезда главной последовательности", en: "Main Sequence Star" },
+        duration: { uz: "10 mln – 10+ mlrd yil", ru: "10 млн – 10+ млрд лет", en: "10M – 10+ Billion yrs" },
+        desc: {
+          uz: "Yulduz hayotining eng uzoq va barqaror davri (hozirgi Quyoshimiz kabi). Ichki termoyadro bosimi va tashqi gravitatsiya o'zaro muvozanatda bo'ladi.",
+          ru: "Самый долгий и стабильный этап жизни звезды (как наше Солнце сейчас). Давление излучения уравновешивает силу гравитации.",
+          en: "The longest, most stable phase of a star's life (like our Sun today), where outward fusion pressure balances inward gravity."
+        }
+      },
+      {
+        step: "04",
+        icon: "🔴",
+        title: { uz: "Qizil gigant / Supergigant", ru: "Красный гигант / Сверхгигант", en: "Red Giant / Supergiant" },
+        duration: { uz: "Bir necha million yil", ru: "Несколько миллионов лет", en: "Few million years" },
+        desc: {
+          uz: "Yadrodagi vodorod tugagach, markaz siqiladi, tashqi qatlamlar esa yuzlab marta kengayib soviydi va qizil tusga kiradi.",
+          ru: "Когда водород в ядре исчерпан, ядро сжимается, а внешние оболочки раздуваются в сотни раз, остывая до красного цвета.",
+          en: "When core hydrogen runs out, the core contracts while outer layers expand hundreds of times, cooling to a deep red glow."
+        }
+      },
+      {
+        step: "05",
+        icon: "🕳️",
+        title: { uz: "Oq mitti, Neytron yulduz yoki Qora tuynuk", ru: "Белый карлик, Нейтронная звезда или Чёрная дыра", en: "White Dwarf, Neutron Star, or Black Hole" },
+        duration: { uz: "Koinot umri davomida", ru: "На протяжении жизни Вселенной", en: "Cosmic timescales" },
+        desc: {
+          uz: "Quyoshdek yulduzlar tashqi qobig'ini tashlab 'Oq mitti'ga aylanadi. O'ta massali yulduzlar esa 'Supernova' bo'lib portlaydi va 'Neytron yulduz' yoki 'Qora tuynuk' qoldiradi.",
+          ru: "Звёзды типа Солнца сбрасывают оболочку и становятся белыми карликами. Сверхмассивные звёзды взрываются как сверхновые, образуя нейтронную звезду или чёрную дыру.",
+          en: "Sun-like stars shed planetary nebulae and leave a White Dwarf. Massive stars explode as Supernovae, leaving behind a Neutron Star or Black Hole."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 5. COSMIC PHENOMENA DATA (REAL PHOTOS)
+    // ==========================================
+    const phenomenaData = [
+      {
+        id: "black-hole",
+        image: "https://images.unsplash.com/photo-1462332420958-a05d1e002413?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Gravitatsiya cho'qqisi", ru: "Предел гравитации", en: "Extreme Gravity" },
+        title: { uz: "Qora Tuynuklar", ru: "Чёрные Дыры", en: "Black Holes" },
+        summary: {
+          uz: "Tortishish kuchi shu qadar ulkan bo'lgan fazo-vaqt hududiki, uning 'hodisalar gorizonti'dan hatto yorug'lik nuri ham qochib chiqa olmaydi.",
+          ru: "Область пространства-времени с настолько мощной гравитацией, что покинуть её пределы (горизонт событий) не может даже свет.",
+          en: "Regions of spacetime where gravity is so intense that nothing—not even light—can escape once it crosses the event horizon."
+        },
+        fact: {
+          uz: "Qora tuynuk yaqinida vaqt sekinlashadi — bu Eynshteynning Umumiy nisbiylik nazariyasi bilan tasdiqlangan.",
+          ru: "Вблизи чёрной дыры время замедляется — эффект, предсказанный Общей теорией относительности Эйнштейна.",
+          en: "Time slows down dramatically near a black hole due to extreme gravitational time dilation."
+        }
+      },
+      {
+        id: "supernova",
+        image: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Yulduz portlashi", ru: "Взрыв звезды", en: "Stellar Explosion" },
+        title: { uz: "O'ta Yangi Yulduz (Supernova)", ru: "Вспышка Сверхновой", en: "Supernova" },
+        summary: {
+          uz: "Massiv yulduz hayotining so'nggida sodir bo'ladigan o'ta qudratli portlash. Bir necha hafta davomida u butun boshli galaktikadan ham yorqinroq porlashi mumkin.",
+          ru: "Колоссальный взрыв в конце эволюции массивной звезды, способный на несколько недель затмить свечение целой галактики.",
+          en: "A cataclysmic stellar explosion at the end of a massive star's life that can briefly outshine an entire galaxy of billions of stars."
+        },
+        fact: {
+          uz: "Tanamizdagi temir, oltin, kalsiy va kislorod atomlari milliardlab yillar avval supernova portlashlarida sintezlangan.",
+          ru: "Атомы железа, золота, кальция и кислорода в нашем теле были созданы в недрах звёзд и рассеяны взрывами сверхновых.",
+          en: "Heavy elements like iron, gold, and calcium in our bodies were forged inside stars and scattered by supernovae."
+        }
+      },
+      {
+        id: "nebula",
+        image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Yulduz beshigi", ru: "Колыбель звёзд", en: "Stellar Nursery" },
+        title: { uz: "Tumanliklar (Nebula)", ru: "Космические Туманности", en: "Nebulae" },
+        summary: {
+          uz: "Yulduzlararo fazodagi ulkan rang-barang gaz va chang bulutlari. Ular yangi yulduzlar va sayyora tizimlari tug'iladigan kosmik laboratoriyalardir.",
+          ru: "Гигантские светящиеся облака межзвёздного газа и пыли, служащие колыбелью для рождения новых звёзд и планет.",
+          en: "Immense interstellar clouds of ionized gas and dust that glow in vivid colors and serve as nurseries for newborn stars."
+        },
+        fact: {
+          uz: "Burgut tumanligidagi mashhur 'Yaratilish ustunlari' (Pillars of Creation) balandligi 4–5 yorug'lik yiliga teng.",
+          ru: "Знаменитые «Столпы Творения» в Туманности Орла простираются в высоту на 4–5 световых лет.",
+          en: "The iconic Pillars of Creation in the Eagle Nebula stretch roughly 4 to 5 light-years in length."
+        }
+      },
+      {
+        id: "pulsar",
+        image: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Kosmik mayoq", ru: "Космический маяк", en: "Cosmic Lighthouse" },
+        title: { uz: "Pulsarlar va Kvazarlar", ru: "Пульсары и Квазары", en: "Pulsars & Quasars" },
+        summary: {
+          uz: "Pulsar — soniyasiga yuzlab marta aylanuvchi magnitlangan neytron yulduz. Kvazar esa yosh galaktika markazidagi o'ta faol qora tuynuk yadrosidir.",
+          ru: "Пульсар — стремительно вращающаяся нейтронная звезда, испускающая пучки излучения. Квазар — сверхъяркое активное ядро молодой галактики.",
+          en: "Pulsars are rapidly spinning neutron stars sweeping beams of radiation like lighthouses; quasars are ultra-luminous galactic cores."
+        },
+        fact: {
+          uz: "Bir choy qoshiq neytron yulduz moddasining og'irligi Yer yuzidagi Everest tog'ining massasiga teng (~1 milliard tonna).",
+          ru: "Одна чайная ложка вещества нейтронной звезды весит около 1 миллиарда тонн — как гора Эверест.",
+          en: "A single teaspoon of neutron star material weighs roughly 1 billion tons—about as much as Mount Everest."
+        }
+      },
+      {
+        id: "grav-waves",
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Fazo-vaqt to'lqini", ru: "Рябь пространства-времени", en: "Spacetime Ripples" },
+        title: { uz: "Gravitatsion To'lqinlar", ru: "Гравитационные Волны", en: "Gravitational Waves" },
+        summary: {
+          uz: "Ikki qora tuynuk yoki neytron yulduz bir-biri bilan to'qnashganda fazo-vaqt matosida yorug'lik tezligida tarqaladigan ko'rinmas to'lqinlar.",
+          ru: "Невидимая рябь в ткани пространства-времени, распространяющаяся со скоростью света при слиянии чёрных дыр или нейтронных звёзд.",
+          en: "Invisible ripples in the fabric of spacetime traveling at the speed of light, generated by colliding black holes or neutron stars."
+        },
+        fact: {
+          uz: "Albert Eynshteyn 1916-yilda bashorat qilgan bu to'lqinlar roppa-rosa 100 yil o'tib LIGO observatoriyasida ilk bor qayd etildi.",
+          ru: "Предсказанные Эйнштейном в 1916 году, эти волны были впервые зафиксированы детектором LIGO ровно через 100 лет.",
+          en: "Predicted by Einstein in 1916, gravitational waves were directly detected for the first time by LIGO 100 years later."
+        }
+      },
+      {
+        id: "dark-matter",
+        image: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=1000&q=80",
+        tag: { uz: "Ko'rinmas Koinot", ru: "Невидимая Вселенная", en: "Invisible Cosmos" },
+        title: { uz: "Qorong'u Materiya va Energiya", ru: "Тёмная Материя и Энергия", en: "Dark Matter & Dark Energy" },
+        summary: {
+          uz: "Biz ko'rib turgan yulduzlar va galaktikalar Koinotning atigi 5% ini tashkil qiladi. Qolgan 27% qorong'u materiya va 68% qorong'u energiyadan iborat.",
+          ru: "Звёзды и галактики составляют лишь 5% Вселенной. Остальные 27% приходятся на тёмную материю, а 68% — на тёмную энергию.",
+          en: "Ordinary visible matter makes up only 5% of the universe. The remaining 27% is invisible Dark Matter and 68% is Dark Energy."
+        },
+        fact: {
+          uz: "Qorong'u energiya galaktikalarni bir-biridan tobora tezroq uzoqlashtirib, Koinotning tezlanuvchan kengayishiga sabab bo'lmoqda.",
+          ru: "Тёмная энергия заставляет Вселенную расширяться с возрастающим ускорением.",
+          en: "Dark energy drives the accelerating expansion of the entire universe."
+        }
+      }
+    ];
+
+    // ==========================================
+    // 6. INTERACTIVE QUIZ QUESTIONS (6 QUESTIONS)
+    // ==========================================
+    const quizQuestions = [
+      {
+        q: {
+          uz: "Bizning Quyosh sistemamiz qaysi galaktika tarkibida joylashgan?",
+          ru: "В какой галактике находится наша Солнечная система?",
+          en: "Which galaxy is home to our Solar System?"
+        },
+        options: {
+          uz: ["Andromeda (M31)", "Somon Yo'li", "Sombrero (M104)", "Uchburchak (M33)"],
+          ru: ["Андромеда (M31)", "Млечный Путь", "Сомбреро (M104)", "Треугольник (M33)"],
+          en: ["Andromeda (M31)", "Milky Way", "Sombrero (M104)", "Triangulum (M33)"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Yulduzlarning spektral tasnifida eng issiq ko'k yulduzlar qaysi harf bilan belgilanadi?",
+          ru: "Какой буквой обозначаются самые горячие голубые звёзды в спектральной классификации?",
+          en: "Which letter denotes the hottest blue stars in stellar spectral classification?"
+        },
+        options: {
+          uz: ["M sinfi", "G sinfi", "O sinfi", "K sinfi"],
+          ru: ["Класс M", "Класс G", "Класс O", "Класс K"],
+          en: ["Class M", "Class G", "Class O", "Class K"]
+        },
+        answer: 2
+      },
+      {
+        q: {
+          uz: "2019-yilda insoniyat tarixida ilk bor suratga olingan qora tuynuk qaysi galaktika markazida joylashgan?",
+          ru: "В центре какой галактики находится чёрная дыра, впервые сфотографированная в 2019 году?",
+          en: "In the center of which galaxy lies the first black hole ever directly imaged in 2019?"
+        },
+        options: {
+          uz: ["Messier 87 (M87)", "Katta Magellan Buluti", "Girondola (M101)", "Bo'ron (M51)"],
+          ru: ["Мессье 87 (M87)", "Большое Магелланово Облако", "Вертушка (M101)", "Водоворот (M51)"],
+          en: ["Messier 87 (M87)", "Large Magellanic Cloud", "Pinwheel (M101)", "Whirlpool (M51)"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          uz: "Bizning Quyoshimiz qaysi spektral sinfga mansub?",
+          ru: "К какому спектральному классу относится наше Солнце?",
+          en: "Which spectral class does our Sun belong to?"
+        },
+        options: {
+          uz: ["A sinfi (Oq)", "G sinfi (Sariq)", "B sinfi (Moviy)", "M sinfi (Qizil)"],
+          ru: ["Класс A (Белый)", "Класс G (Жёлтый)", "Класс B (Голубой)", "Класс M (Красный)"],
+          en: ["Class A (White)", "Class G (Yellow)", "Class B (Blue)", "Class M (Red)"]
+        },
+        answer: 1
+      },
+      {
+        q: {
+          uz: "Yulduzlar va galaktikalar kabi ko'rinadigan oddiy materiya Koinotning necha foizini tashkil qiladi?",
+          ru: "Сколько процентов Вселенной составляет видимая обычная материя (звёзды и галактики)?",
+          en: "What percentage of the universe is made up of ordinary visible matter like stars and galaxies?"
+        },
+        options: {
+          uz: ["Atigi ~5%", "50%", "75%", "95%"],
+          ru: ["Всего ~5%", "50%", "75%", "95%"],
+          en: ["Only ~5%", "50%", "75%", "95%"]
+        },
+        answer: 0
+      },
+      {
+        q: {
+          uz: "Somon Yo'liga eng yaqin bo'lgan yirik spiral galaktika qaysi?",
+          ru: "Какая крупная спиральная галактика является ближайшей к Млечному Пути?",
+          en: "Which major spiral galaxy is the closest to the Milky Way?"
+        },
+        options: {
+          uz: ["Sombrero", "Andromeda", "Messier 87", "Girondola"],
+          ru: ["Сомбреро", "Андромеда", "Мессье 87", "Вертушка"],
+          en: ["Sombrero", "Andromeda", "Messier 87", "Pinwheel"]
+        },
+        answer: 1
+      }
+    ];
+
+    // ==========================================
+    // 7. STATE & INTERACTIVITY
+    // ==========================================
+    let currentLang = 'uz';
+    let currentFilter = 'all';
+    let selectedSpectralIdx = 4; // Default to 'G' (Sun)
+    let selectedLifecycleIdx = 2; // Default to Main Sequence
+    let quizStep = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Day / Night Theme Management
+    function initTheme() {
+      const savedTheme = localStorage.getItem('gw-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark'); // Default Night mode
+      }
+      updateThemeLabel();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('gw-theme', isDark ? 'dark' : 'light');
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const labelEl = document.getElementById('theme-label');
+      if (labelEl) {
+        labelEl.textContent = isDark ? i18n[currentLang].theme_night : i18n[currentLang].theme_day;
+      }
+    }
+
+    // Language Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('gw-lang', lang);
+      document.documentElement.lang = lang;
+
+      ['uz', 'ru', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-violet-600 text-white shadow-sm';
+        } else {
+          btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-violet-500';
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      updateThemeLabel();
+      renderGalaxies();
+      renderSpectralSection();
+      renderLifecycleSection();
+      renderPhenomena();
+      renderQuiz();
+    }
+
+    // Filter & Render Galaxies
+    function filterGalaxies(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-violet-600 text-white shadow-md';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-200 dark:bg-cosmos-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+        }
+      });
+      renderGalaxies();
+    }
+
+    function renderGalaxies() {
+      const grid = document.getElementById('galaxies-grid');
+      const filtered = currentFilter === 'all'
+        ? galaxiesData
+        : galaxiesData.filter(g => g.category === currentFilter);
+
+      grid.innerHTML = filtered.map(g => `
+        <article class="group bg-white dark:bg-cosmos-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg hover:shadow-2xl hover:border-violet-500/50 transition-all duration-300 flex flex-col">
+          <div class="relative h-52 overflow-hidden bg-cosmos-950">
+            <img 
+              src="${g.image}" 
+              alt="${g.name[currentLang]}" 
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/080c1a/38bdf8?text=GALAXY'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cosmos-950/90 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-violet-600/90 text-white backdrop-blur-md">
+              ${g.typeLabel[currentLang]}
+            </span>
+            <div class="absolute bottom-3 left-4 right-4 text-white">
+              <p class="text-[11px] font-mono text-sky-300">${g.catalog}</p>
+              <h3 class="font-display font-bold text-lg leading-snug">${g.name[currentLang]}</h3>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-2 gap-2 text-xs mb-4 p-2.5 rounded-2xl bg-slate-100 dark:bg-cosmos-950">
+                <div>
+                  <span class="text-slate-500 block">${i18n[currentLang].label_distance}</span>
+                  <span class="font-bold font-mono text-slate-800 dark:text-slate-200">${g.distance[currentLang]}</span>
+                </div>
+                <div>
+                  <span class="text-slate-500 block">${i18n[currentLang].label_stars_count}</span>
+                  <span class="font-bold font-mono text-violet-600 dark:text-sky-400">${g.starsCount}</span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 mb-5">
+                ${g.desc[currentLang]}
+              </p>
+            </div>
+
+            <button onclick="openGalaxyModal('${g.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-cosmos-800 hover:bg-violet-600 dark:hover:bg-violet-600 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2">
+              <span>${i18n[currentLang].btn_details}</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Spectral Classes Rendering
+    function selectSpectral(idx) {
+      selectedSpectralIdx = idx;
+      renderSpectralSection();
+    }
+
+    function renderSpectralSection() {
+      const btnContainer = document.getElementById('spectral-buttons');
+      btnContainer.innerHTML = spectralClasses.map((s, idx) => `
+        <button onclick="selectSpectral(${idx})" class="p-3.5 rounded-2xl border text-center transition-all ${
+          idx === selectedSpectralIdx
+            ? 'border-violet-500 bg-white dark:bg-cosmos-950 shadow-lg scale-[1.03]'
+            : 'border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-cosmos-950/50 hover:border-slate-400'
+        }">
+          <div class="w-9 h-9 rounded-full mx-auto mb-2 flex items-center justify-center font-display font-black text-base shadow-md ${s.badgeBg}" style="box-shadow: 0 0 18px ${s.colorHex}80">
+            ${s.code}
+          </div>
+          <div class="text-xs font-bold">${s.colorName[currentLang]}</div>
+          <div class="text-[10px] font-mono text-slate-500 mt-0.5">${s.temp.split(' ')[0]} K</div>
+        </button>
+      `).join('');
+
+      const active = spectralClasses[selectedSpectralIdx];
+      document.getElementById('spectral-detail-card').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-2xl shrink-0 flex items-center justify-center font-display font-black text-3xl ${active.badgeBg}" style="box-shadow: 0 0 30px ${active.colorHex}90">
+              ${active.code}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h4 class="font-display text-xl sm:text-2xl font-extrabold">${active.code} — ${active.colorName[currentLang]}</h4>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-cosmos-800 text-slate-700 dark:text-sky-300">${active.temp}</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">${active.desc[currentLang]}</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 dark:bg-cosmos-900 border border-slate-200 dark:border-slate-800 shrink-0 md:w-64">
+            <span class="text-xs font-mono text-slate-500 block">${i18n[currentLang].label_examples}</span>
+            <span class="font-bold text-sm text-violet-600 dark:text-amber-300 mt-1 block">✨ ${active.examples}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Lifecycle Rendering
+    function selectLifecycle(idx) {
+      selectedLifecycleIdx = idx;
+      renderLifecycleSection();
+    }
+
+    function renderLifecycleSection() {
+      const stepsContainer = document.getElementById('lifecycle-steps');
+      stepsContainer.innerHTML = lifecycleStages.map((st, idx) => `
+        <button onclick="selectLifecycle(${idx})" class="p-4 rounded-2xl text-left border transition-all flex items-center justify-between ${
+          idx === selectedLifecycleIdx
+            ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white border-violet-500 shadow-lg'
+            : 'bg-white dark:bg-cosmos-950 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-violet-500'
+        }">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-bold px-2 py-1 rounded-lg ${idx === selectedLifecycleIdx ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-cosmos-800 text-slate-500'}">${st.step}</span>
+            <span class="font-bold text-sm sm:text-base">${st.title[currentLang]}</span>
+          </div>
+          <span class="text-xl">${st.icon}</span>
+        </button>
+      `).join('');
+
+      const active = lifecycleStages[selectedLifecycleIdx];
+      document.getElementById('lifecycle-panel').innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-violet-500/15 text-violet-600 dark:text-sky-300">
+              STEP ${active.step} / 05
+            </span>
+            <span class="text-xs font-mono text-slate-500">⏳ ${active.duration[currentLang]}</span>
+          </div>
+          <div class="text-5xl mb-4">${active.icon}</div>
+          <h4 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">${active.title[currentLang]}</h4>
+          <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">${active.desc[currentLang]}</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
+          <span>STELLAR EVOLUTION</span>
+          <span>O'ZB • РУС • ENG</span>
+        </div>
+      `;
+    }
+
+    // Cosmic Phenomena Rendering
+    function renderPhenomena() {
+      const grid = document.getElementById('phenomena-grid');
+      grid.innerHTML = phenomenaData.map(p => `
+        <div class="group bg-white dark:bg-cosmos-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-cosmos-950">
+            <img 
+              src="${p.image}" 
+              alt="${p.title[currentLang]}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/800x600/080c1a/a78bfa?text=COSMOS'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-cosmos-950/90 via-cosmos-950/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-sky-600/90 text-white backdrop-blur-md">
+              ${p.tag[currentLang]}
+            </span>
+            <h3 class="font-display absolute bottom-3 left-5 right-5 text-lg sm:text-xl font-extrabold text-white">
+              ${p.title[currentLang]}
+            </h3>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${p.summary[currentLang]}
+            </p>
+            <div class="p-3.5 rounded-2xl bg-violet-50 dark:bg-cosmos-950 border border-violet-200/80 dark:border-violet-800/40 text-xs text-violet-950 dark:text-sky-200 leading-relaxed">
+              <strong>🔭 ${i18n[currentLang].modal_fact_label}</strong> ${p.fact[currentLang]}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal Controls
+    function openGalaxyModal(id) {
+      const g = galaxiesData.find(item => item.id === id);
+      if (!g) return;
+
+      document.getElementById('modal-img').src = g.image;
+      document.getElementById('modal-badge').textContent = g.typeLabel[currentLang];
+      document.getElementById('modal-title').textContent = g.name[currentLang];
+      document.getElementById('modal-subtitle').textContent = g.catalog;
+      document.getElementById('modal-desc').textContent = g.desc[currentLang];
+      document.getElementById('modal-fact-label').textContent = i18n[currentLang].modal_fact_label;
+      document.getElementById('modal-fact').textContent = g.fact[currentLang];
+
+      document.getElementById('modal-metrics').innerHTML = `
+        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-cosmos-950 text-center">
+          <div class="text-[11px] text-slate-500">${i18n[currentLang].label_distance}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm mt-0.5">${g.distance[currentLang]}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-cosmos-950 text-center">
+          <div class="text-[11px] text-slate-500">${i18n[currentLang].label_diameter}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm text-violet-600 dark:text-sky-400 mt-0.5">${g.diameter[currentLang]}</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-100 dark:bg-cosmos-950 text-center">
+          <div class="text-[11px] text-slate-500">${i18n[currentLang].label_stars_count}</div>
+          <div class="font-bold font-mono text-xs sm:text-sm mt-0.5">${g.starsCount}</div>
+        </div>
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detail-modal') {
+        closeModal();
+      }
+    }
+
+    // Quiz Logic
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (quizStep >= quizQuestions.length) {
+        container.innerHTML = `
+          <div class="text-center py-6">
+            <div class="w-20 h-20 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center text-4xl mx-auto mb-4">🌌</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-black mb-2">${i18n[currentLang].quiz_score} ${quizScore} / ${quizQuestions.length}</h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-6">${
+              quizScore === quizQuestions.length
+                ? (currentLang === 'uz' ? "Qoyil! Siz haqiqiy astrofizik ekansiz!" : currentLang === 'ru' ? "Потрясающе! Вы настоящий астрофизик!" : "Outstanding! You are a true astrophysicist!")
+                : (currentLang === 'uz' ? "Ajoyib natija! Yana urinib ko'ring." : currentLang === 'ru' ? "Отличный результат! Попробуйте ещё раз." : "Great job! Try again for a perfect score.")
+            }</p>
+            <button onclick="restartQuiz()" class="px-6 py-3 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-bold transition-all">
+              ${i18n[currentLang].quiz_restart}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const currentQ = quizQuestions[quizStep];
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
+          <span>${i18n[currentLang].quiz_q_prefix} ${quizStep + 1} / ${quizQuestions.length}</span>
+          <span>${i18n[currentLang].quiz_score} ${quizScore}</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+          <div class="h-full bg-gradient-to-r from-violet-600 to-sky-500 transition-all duration-300" style="width: ${((quizStep + 1) / quizQuestions.length) * 100}%"></div>
+        </div>
+        <h3 class="text-lg sm:text-2xl font-bold mb-6">${currentQ.q[currentLang]}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${currentQ.options[currentLang].map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" class="quiz-opt-btn p-4 rounded-2xl text-left font-semibold border border-slate-200 dark:border-slate-700 hover:border-violet-500 bg-slate-50 dark:bg-cosmos-950 transition-all">
+              <span class="inline-block w-6 h-6 rounded-lg bg-slate-200 dark:bg-cosmos-800 text-center text-xs leading-6 mr-2 font-mono">${String.fromCharCode(65 + idx)}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const correctIdx = quizQuestions[quizStep].answer;
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-cosmos-950');
+          btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+        } else if (idx === selectedIdx) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-cosmos-950');
+          btn.classList.add('bg-red-600', 'text-white', 'border-red-500');
+        }
+      });
+
+      if (selectedIdx === correctIdx) quizScore++;
+
+      setTimeout(() => {
+        quizStep++;
+        quizAnswered = false;
+        renderQuiz();
+      }, 1100);
+    }
+
+    function restartQuiz() {
+      quizStep = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+
+    // Animated Hero Starfield Canvas
+    function initStarfield() {
+      const canvas = document.getElementById('starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        stars = Array.from({ length: 120 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.015 + 0.005
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.1) s.speed = -s.speed;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(1, s.alpha))})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initStarfield();
+      const savedLang = localStorage.getItem('gw-lang') || 'uz';
+      setLanguage(savedLang);
+    });
+  </script>
+</body>
+</html>
